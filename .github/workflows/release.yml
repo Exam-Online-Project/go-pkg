@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, go]
     steps:
       - uses: actions/checkout@v4
 
@@ -24,15 +24,29 @@ jobs:
       - name: Vet
         run: go vet ./...
 
+      - name: Lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+
       - name: Build
         run: go build ./...
 
-      - name: Test
-        run: go test -race -v ./...
+      - name: Test with coverage
+        run: go test -race -v -coverprofile=coverage.out -covermode=atomic ./...
+
+      - name: Display coverage summary
+        run: go tool cover -func=coverage.out
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.out
 
   release:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, go]
     permissions:
       contents: write
     steps:
@@ -42,3 +56,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+
