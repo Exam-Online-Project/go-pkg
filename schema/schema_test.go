@@ -72,6 +72,7 @@ func TestQBankEventConstants(t *testing.T) {
 	assert.Equal(t, "qbank.question.deleted", qbank.EventQuestionDeleted)
 	assert.Equal(t, "qbank.question.approved", qbank.EventQuestionApproved)
 	assert.Equal(t, "qbank.question.rejected", qbank.EventQuestionRejected)
+	assert.Equal(t, "qbank.question.question_code_updated", qbank.EventQuestionCodeUpdated)
 	assert.Equal(t, "qbank.question_bank.created", qbank.EventQuestionBankCreated)
 	assert.Equal(t, "qbank.question_bank.updated", qbank.EventQuestionBankUpdated)
 	assert.Equal(t, "qbank.question_bank.deleted", qbank.EventQuestionBankDeleted)

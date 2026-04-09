@@ -1,13 +1,16 @@
 package qbank
 
+import "github.com/google/uuid"
+
 // Published event types for qbank-service.
 const (
 	// Question events
-	EventQuestionCreated  = "qbank.question.created"
-	EventQuestionUpdated  = "qbank.question.updated"
-	EventQuestionDeleted  = "qbank.question.deleted"
-	EventQuestionApproved = "qbank.question.approved"
-	EventQuestionRejected = "qbank.question.rejected"
+	EventQuestionCreated     = "qbank.question.created"
+	EventQuestionUpdated     = "qbank.question.updated"
+	EventQuestionDeleted     = "qbank.question.deleted"
+	EventQuestionApproved    = "qbank.question.approved"
+	EventQuestionRejected    = "qbank.question.rejected"
+	EventQuestionCodeUpdated = "qbank.question.question_code_updated"
 
 	// Question Bank events
 	EventQuestionBankCreated = "qbank.question_bank.created"
@@ -46,3 +49,12 @@ const (
 	AggregateTopic         = "Topic"
 	AggregateQuestionPool  = "QuestionPool"
 )
+
+// QuestionCodeUpdatedPayload is the canonical payload for EventQuestionCodeUpdated.
+// All producers must publish this shape; all consumers must deserialize against it.
+// Fields are kept minimal — only the changed identifier plus routing context.
+type QuestionCodeUpdatedPayload struct {
+	ID             uuid.UUID `json:"id"`
+	QuestionCode   string    `json:"questionCode"`
+	OrganizationID uuid.UUID `json:"organizationId"`
+}
